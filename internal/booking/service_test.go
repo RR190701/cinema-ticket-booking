@@ -12,7 +12,7 @@ func TestConcurrentBooking_ExactlyOneWins(t *testing.T) {
 	store := NewMemoryStore()
 	svc := NewService(store)
 
-	const numGoroutines = 100_000 // 100k users trying to book a seat at the same time
+	const numGoroutines = 10_00_000 // 100k users trying to book a seat at the same time
 
 	var (
 		successes atomic.Int64

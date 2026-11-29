@@ -12,6 +12,7 @@ type MemoryStore struct {
 
 func NewMemoryStore() *MemoryStore {
 	return &MemoryStore{
+		//go maps are not concurrent safe
 		bookings: map[string]Booking{},
 	}
 }
