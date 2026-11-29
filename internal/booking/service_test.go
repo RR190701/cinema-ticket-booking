@@ -5,11 +5,12 @@ import (
 	"sync/atomic"
 	"testing"
 
+	"github.com/RR190701/cinema-ticket-booking/adapter/redis"
 	"github.com/google/uuid"
 )
 
 func TestConcurrentBooking_ExactlyOneWins(t *testing.T) {
-	store := NewConcurrerntMemoryStore()
+	store := NewRedisStore(redis.NewClient("localhost:6379"))
 	svc := NewService(store)
 
 	const numGoroutines = 10_00_000 // 100k users trying to book a seat at the same time
@@ -19,7 +20,6 @@ func TestConcurrentBooking_ExactlyOneWins(t *testing.T) {
 		failures  atomic.Int64
 		wg        sync.WaitGroup
 	)
-
 	wg.Add(numGoroutines)
 	for i := range numGoroutines {
 		go func(userNum int) {
