@@ -22,8 +22,7 @@ type RedisStore struct {
 	rdb *redis.Client
 }
 
-//the first appropriate solution will be to use mutex since
-
+// the first appropriate solution will be to use mutex since
 func NewRedisStore(rdb *redis.Client) *RedisStore {
 	return &RedisStore{rdb: rdb}
 }
@@ -85,7 +84,7 @@ func (s *RedisStore) hold(b Booking) (Booking, error) {
 	ctx := context.Background()
 	key := b.MovieId + ":" + b.SeatId
 	b.ID = id
-	val, err := json.Marshal(b)
+	val, err := json.Marshal(b) //cuz we only want to store the booking in redis, we can use json to store it as a string
 
 	if err != nil {
 		return Booking{}, ErrInvalidJson
